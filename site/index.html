@@ -640,6 +640,7 @@ fetch("designers.json").then(r=>r.json()).then(data=>{
  $("filters").innerHTML=["All",...CATS].map(c=>`<button class="chip" type="button" aria-pressed="${c===f}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
  $("loadnote").textContent="Designers and studios, freshly shuffled every visit";
  feature();render();
+ {const p=new URLSearchParams(location.search).get("designer");if(p){history.replaceState(null,"",location.pathname+location.hash);const g=document.getElementById("directory");g&&g.scrollIntoView();openM(p)}}
 }).catch(()=>{$("loadnote").textContent="The directory could not load. Refresh to try again."});
 
 if(M&&!still){
