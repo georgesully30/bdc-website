@@ -1,0 +1,95 @@
+backend:
+  name: git-gateway
+  branch: main
+
+site_url: https://blackdesignersofcanada.com
+display_url: https://blackdesignersofcanada.com
+
+media_folder: site/img/uploads
+public_folder: /img/uploads
+
+collections:
+  - name: designers
+    label: Designers
+    label_singular: Designer
+    description: >-
+      Every designer in the directory. Vet submissions from the Google Form first,
+      then add them here. Untick Published to hide a profile without deleting it.
+    folder: content/designers
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{name}}"
+    identifier_field: name
+    summary: "{{name}}  ·  {{city}}"
+    sortable_fields: [name, city]
+    view_filters:
+      - label: Published
+        field: published
+        pattern: true
+      - label: Hidden
+        field: published
+        pattern: false
+    fields:
+      - label: Designer or studio name
+        name: name
+        widget: string
+      - label: Categories
+        name: categories
+        widget: select
+        multiple: true
+        min: 1
+        options:
+          - Accessory Design
+          - Architecture
+          - Furniture Design
+          - Graphic Design
+          - Industrial Design
+          - Interior Design
+          - Kids Fashion
+          - Men's Fashion
+          - Pet Fashion
+          - Unisex Fashion
+          - Women's Fashion
+      - label: City (shown only inside the profile)
+        name: city
+        widget: string
+        hint: "Example: Toronto, ON"
+        required: false
+      - label: Bio
+        name: bio
+        widget: text
+        hint: Use the designer's own words. Leave a blank line between paragraphs.
+      - label: Website
+        name: website
+        widget: string
+        required: false
+        hint: Full link starting with https://
+      - label: Instagram
+        name: instagram
+        widget: string
+        required: false
+        hint: Full link, for example https://www.instagram.com/handle/
+      - label: Card cover photo (portrait, 3:4)
+        name: cover
+        widget: image
+        required: false
+        choose_url: false
+        hint: Shown on the directory card and featured tiles. Ideal size 900 x 1200 px, under 500 KB.
+      - label: Profile photo
+        name: photo
+        widget: image
+        required: false
+        choose_url: false
+        hint: Large image at the top of the profile. Landscape or portrait, under 800 KB. Leave empty to reuse the cover.
+      - label: Award of Excellence years
+        name: awards
+        widget: select
+        multiple: true
+        required: false
+        options: ["2021", "2022", "2023", "2024", "2025", "2026", "2027"]
+      - label: Published
+        name: published
+        widget: boolean
+        default: true

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Designers of Canada homepage concept</title>
+<meta name="claude:search" content="Homepage redesign concept for a national directory of designers in Canada. Visitors see a shuffled mosaic of featured designers, search and filter designer profiles by discipline, open profile cards, and find awards, magazine and submission sections. Ralph Lauren style editorial look in black, grey and white with EB Garamond and Josefin Sans, similar to a luxury fashion house site or a curated design directory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--off:#f5f5f5;--black:#000;--black-mid:#1f1f1f;--accent:#8c8c8c;--accent-soft:#c4c4c4;--muted:#7a7a7a;--light:#e6e6e6;--border:#d6d6d6;--char:#2a2a2a;--ph:#dcdcdc}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{background:var(--white);font-family:'Josefin Sans',sans-serif;color:var(--char);overflow-x:clip}
+button{font-family:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lbl{font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.serif{font-family:'EB Garamond',serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>if(window.netlifyIdentity){netlifyIdentity.on("init",function(u){if(!u){netlifyIdentity.on("login",function(){document.location.href="/admin/";});}});}</script>
+</head>
+<body>
+
+<style>
+.top-bar{background:var(--black);padding:9px 2.5rem;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}
+.top-bar span{color:rgba(255,255,255,.75)}
+.top-bar a{color:var(--accent-soft);text-decoration:underline}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 2.5rem;border-bottom:1px solid var(--border);background:var(--white);transition:background .4s,border-color .4s;position:sticky;top:0;z-index:100}
+.nav-side{display:flex;gap:2rem;align-items:center}
+.nav-link{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--char);transition:color .4s;background:none;border:0;cursor:pointer;position:relative;padding:4px 0}
+.nav-link::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--accent);transition:width .3s}
+.nav-link:hover::after{width:100%}
+.logo-center{position:absolute;left:50%;transform:translateX(-50%);text-align:center}
+.logo{font-family:'EB Garamond',serif;font-size:19px;letter-spacing:.22em;text-transform:uppercase;color:var(--black);display:block;white-space:nowrap;transition:color .4s}
+.logo-sub{font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);display:block;margin-top:3px;transition:color .4s}
+.nav-cta{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--white);background:var(--black);padding:11px 22px;border:0;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.nav-cta:hover{background:var(--accent-soft);color:var(--black)}
+.nav.dark{background:var(--black);border-bottom-color:#000}
+.nav.dark .nav-link{color:rgba(255,255,255,.85)}
+.nav.dark .logo{color:var(--white)}.nav.dark .logo-sub{color:rgba(255,255,255,.55)}
+.nav.dark .nav-cta{background:var(--white);color:var(--black)}
+.nav.dark .burger{color:var(--white);border-color:rgba(255,255,255,.3)}
+.drawer.dark{background:var(--black);border-bottom-color:#000}.drawer.dark .nav-link{color:rgba(255,255,255,.85)}
+.burger{display:none;background:none;color:var(--black);border:1px solid var(--border);width:44px;height:44px;cursor:pointer;font-size:16px}
+.drawer{display:none}
+@media(max-width:1000px){
+ .nav-side .nav-link{display:none}.burger{display:block}
+ .logo-center{position:static;transform:none}.logo{font-size:15px;letter-spacing:.16em;white-space:normal}
+ .nav{padding:1rem 1.25rem;gap:12px}.nav-cta{padding:11px 14px}
+ .drawer.open{display:flex;flex-direction:column;gap:18px;padding:1.5rem;border-bottom:1px solid var(--border);background:var(--white);position:sticky;top:77px;z-index:99}
+}
+</style>
+<nav class="nav" id="mainnav" aria-label="Main">
+ <div class="nav-side">
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <a class="nav-link" href="#directory">Directory</a><a class="nav-link" href="#about">About</a><a class="nav-link" href="#awards">Awards</a>
+ </div>
+ <a class="logo-center" href="#top"><span class="logo">Black Designers of Canada</span><span class="logo-sub">Excellence. Concentrated.</span></a>
+ <div class="nav-side">
+  <a class="nav-link" href="#magazine">Magazine</a><a class="nav-link" href="#programs">Programs</a><a class="nav-link" href="#donate">Donate</a>
+  <a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSd6X9LaKFVNoKVlBfLGygHmdy1z0YddcHW-ETxui9MpoPlnqg/viewform" target="_blank" rel="noopener">Submit</a>
+ </div>
+</nav>
+<div class="drawer" id="drawer">
+ <a class="nav-link" href="#directory">Directory</a><a class="nav-link" href="#about">About</a><a class="nav-link" href="#awards">Awards</a><a class="nav-link" href="#magazine">Magazine</a><a class="nav-link" href="#programs">Programs</a><a class="nav-link" href="#donate">Donate</a>
+</div>
+
+<style>
+.hero{padding:5rem 2.5rem 0;border-bottom:1px solid var(--border);text-align:center}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4rem;align-items:center;max-width:1240px;margin:0 auto 4rem;text-align:left}
+.hero-in .rule{margin-left:0}
+.hero-in .hero-sub{margin-left:0}
+.hero-in .hero-search{margin-left:0}
+.eyebrow{color:var(--muted);margin-bottom:1.5rem;letter-spacing:.32em}
+.rule{width:40px;height:1px;background:var(--accent);margin:0 auto 1.75rem}
+.mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:34px}
+.tile{aspect-ratio:3/4;background:var(--ph);position:relative;display:flex;align-items:flex-end;padding:12px;border:0;cursor:pointer;text-align:left;overflow:hidden}
+.tile:nth-child(3n){margin-top:34px;margin-bottom:-34px}
+.tile i{position:absolute;inset:0;display:grid;place-items:center;font:italic 400 clamp(34px,4.4vw,58px)/1 'EB Garamond',serif;color:rgba(0,0,0,.15);transition:transform .6s}
+.tile:hover i{transform:scale(1.1)}
+.tile small{position:relative;display:block;background:var(--white);padding:8px 10px;margin:-2px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.tile:hover small,.tile:focus-visible small{opacity:1;transform:none}
+.tile.k small{background:var(--black)}.tile.g small{background:var(--accent)}
+.tile:hover img{transform:scale(1.06)}
+.tile small b{display:block;font:400 16px/1.15 'EB Garamond',serif;color:var(--black)}
+.tile small span{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.tile::before{display:none;content:"";position:absolute;left:12px;bottom:58px;width:18px;height:2px;background:var(--black);transition:width .3s,background .3s}
+.tile:hover::before{width:40px;background:var(--accent)}
+.tile.g{background:var(--accent)}.tile.g i{color:rgba(0,0,0,.22)}.tile.g small span{color:rgba(0,0,0,.6)}
+.tile.k{background:var(--black)}.tile.k i{color:rgba(255,255,255,.28)}.tile.k small b{color:var(--white)}.tile.k small span{color:var(--accent-soft)}.tile.k::before{background:var(--accent)}
+.feat-lbl{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;color:var(--muted);margin-bottom:2px}
+.feat-lbl button{background:none;border:0;color:var(--black);cursor:pointer;border-bottom:1px solid var(--accent);padding:6px 0}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr;gap:3rem}.mosaic{max-width:560px}}
+.hero h1{font-family:'EB Garamond',serif;font-size:clamp(40px,6.4vw,64px);font-weight:400;line-height:1.05;color:var(--black);margin-bottom:1rem}
+.hero h1 em{font-style:italic}
+.hero-sub{font-size:13px;letter-spacing:.1em;color:var(--muted);line-height:1.9;max-width:520px;margin:0 auto 2.25rem;font-weight:300}
+.hero-search{display:flex;max-width:560px;margin:0 auto 1.75rem;border:1px solid var(--black)}
+.hero-search input{flex:1;border:0;padding:0 18px;min-height:54px;font:300 15px 'Josefin Sans',sans-serif;letter-spacing:.06em;outline:none;background:var(--white)}
+.hero-search button{border:0;background:var(--black);color:var(--white);padding:0 26px;cursor:pointer;transition:background .2s,color .2s}
+.hero-search button:hover{background:var(--accent);color:var(--black)}
+.sib{display:inline-flex;align-items:center;gap:12px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:9px 20px;margin-bottom:3rem}
+.sib i{width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.sib b{color:var(--accent);font-weight:400}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--black);margin:0 -2.5rem;padding:0 max(0px,calc((100% - 1240px)/2))}
+.stat{display:flex;flex-direction:column;align-items:center;gap:6px;padding:2rem 1.5rem;border-right:1px solid rgba(255,255,255,.14);transition:background .3s}
+.stat:hover{background:#161616}
+.stats .stat span{color:rgba(255,255,255,.55)}
+.stats .stat em{color:rgba(255,255,255,.6)}
+.stat em{font-family:'EB Garamond',serif;font-size:15px;color:var(--muted)}
+.stat b::after{content:"";display:block;width:0;height:1px;background:var(--accent-soft);margin:6px auto 0;transition:width .35s}
+.stat:hover b::after{width:40px}
+.stat:last-child{border-right:0}
+.stat b{font-family:'EB Garamond',serif;font-size:24px;font-weight:400;color:var(--white)}
+.stat span{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:600px){.hero{padding:3.5rem 1.25rem 0}.stats{grid-template-columns:1fr;margin:0 -1.25rem}.stat{border-right:0;border-bottom:1px solid rgba(255,255,255,.14);padding:1.3rem}.stat b{font-size:21px}}
+</style>
+<header class="hero" id="top">
+ <div class="hero-in">
+  <div>
+   <p class="eyebrow lbl rv">Est. 2020 · The Official Directory</p>
+   <div class="rule"></div>
+   <h1 class="rv">Canada's Black<br><em>Design Community</em></h1>
+   <p class="hero-sub rv">The first directory of its kind in Canada, celebrating Black design professionals across every discipline, from fashion and footwear to architecture, interiors and beyond.</p>
+   <form class="hero-search rv" id="heroSearch" role="search">
+    <input id="heroQ" type="search" placeholder="Search designers, studios, disciplines" aria-label="Search designers">
+    <button class="lbl" type="submit">Search</button>
+   </form>
+   <div class="sib" style="margin-bottom:0"><i></i>Sibling directory · <b>Black Designers of America</b></div>
+  </div>
+  <div class="mosaic" id="mosaic" aria-label="Featured designers"></div>
+ </div>
+ <nav class="stats" aria-label="Explore BDC">
+  <a class="stat" href="#directory"><span>Discover</span><b>The Directory</b><em>Every discipline, coast to coast</em></a>
+  <a class="stat" href="#awards"><span>Recognize</span><b>Award of Excellence</b><em>Honouring the best in Canadian design</em></a>
+  <a class="stat" href="#magazine"><span>Read</span><b>BDC Magazine</b><em>The stories behind the work</em></a>
+ </nav>
+</header>
+
+<style>
+#directory{padding:80px 0}
+.dwrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.dhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.dhead h2{font:400 clamp(34px,4vw,48px)/1.05 'EB Garamond',serif;color:var(--black)}
+.note{font-size:12px;color:var(--muted)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:16px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+.chips::-webkit-scrollbar{display:none}
+@media(max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}}
+.chip{flex:none;border:1px solid var(--border);background:none;min-height:40px;padding:0 16px;font-size:13px;cursor:pointer;transition:all .2s;color:var(--char)}
+.chip:hover{border-color:var(--black)}
+.chip[aria-pressed=true]{background:var(--black);color:var(--white);border-color:var(--black)}
+.controls select,.controls input{min-height:44px;border:1px solid var(--border);background:var(--white);padding:0 14px;font:16px 'Josefin Sans',sans-serif;color:var(--char)}
+.controls input{flex:0 1 320px;margin-left:auto}
+@media(max-width:700px){.controls input{flex:1 1 100%;margin-left:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:30px 22px}
+.card{background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.card .ph img,.tile img,.mhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .ph{aspect-ratio:3/4;background:var(--ph);display:grid;place-items:center;font:italic 48px/1 'EB Garamond',serif;color:rgba(0,0,0,.18);overflow:hidden;position:relative}
+.card .ph::after{content:"View profile";position:absolute;left:0;right:0;bottom:0;padding:12px;background:var(--black);color:var(--accent);font:600 12px 'Josefin Sans',sans-serif;letter-spacing:.06em;transform:translateY(100%);transition:transform .35s}
+.card:hover .ph::after,.card:focus-visible .ph::after{transform:none}
+.card .rule2{display:block;width:22px;height:1px;background:var(--accent);margin:16px 0 10px;transition:width .4s}
+.card:hover .rule2{width:64px}
+.card h3{font:400 19px/1.15 'EB Garamond',serif;color:#424242}
+.card p{margin-top:4px;font-size:12px;color:#424242}
+.card .aw{color:var(--accent)}
+.none{padding:60px 0;text-align:center;font-family:'EB Garamond',serif;font-style:italic;font-size:22px;color:var(--muted)}
+.more{text-align:center;margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.morebtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:auto;min-height:48px;font:600 11px/1 'Josefin Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:0 32px;border:1px solid var(--black);background:var(--white);color:var(--black);-webkit-appearance:none;appearance:none;cursor:pointer;transition:background .2s,color .2s}
+.morebtn::after{content:"\2193";font-size:13px;letter-spacing:0}
+.morebtn:hover,.morebtn:focus-visible{background:var(--black);color:var(--white)}
+.morebtn[hidden]{display:none}
+</style>
+<section id="directory"><div class="dwrap">
+ <div class="dhead">
+  <h2 class="rv">The directory</h2>
+  <span class="note" id="loadnote">Loading designers…</span>
+ </div>
+ <div class="controls">
+  <div class="chips" id="filters" role="group" aria-label="Filter by discipline"></div>
+  <input id="q" type="search" placeholder="Search" aria-label="Search the directory">
+ </div>
+ <div class="grid" id="grid"></div>
+ <p class="none" id="none" hidden>No designers match. Try another discipline.</p>
+ <div class="more"><button class="morebtn" id="more" type="button" hidden>Show more designers</button><span class="note" id="showing"></span></div>
+</div></section>
+
+<style>
+.awards{background:var(--black);color:var(--white);padding:6rem 2.5rem;text-align:center}
+.awards .eyebrow{color:rgba(255,255,255,.55)}
+.awards h2{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(36px,5vw,54px);line-height:1.05;margin-bottom:1rem}
+.awards h2 em{color:var(--accent)}
+.awards p.sub{font-size:13px;letter-spacing:.08em;line-height:1.9;color:rgba(255,255,255,.6);max-width:500px;margin:0 auto 3rem;font-weight:300}
+.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin:0 auto 3rem;border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15)}
+.yr{padding:2rem 1rem;border:0;border-right:1px solid rgba(255,255,255,.15);background:none;color:inherit;font-family:inherit;cursor:pointer;transition:background .3s}
+.yr span::after{content:" \2192";transition:margin .3s}
+.yr:hover span::after{margin-left:6px}
+.yr:last-child{border-right:0}
+.yr:hover{background:rgba(255,255,255,.06)}
+.yr b{display:block;font-family:'EB Garamond',serif;font-weight:400;font-size:44px;color:var(--white)}
+.yr span{color:var(--accent-soft)}
+.ghost{display:inline-block;background:none;cursor:pointer;font-family:inherit;font-size:10px;letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);padding:13px 28px;font-weight:600;transition:all .2s}
+.ghost:hover{background:var(--accent);color:var(--black)}
+@media(max-width:600px){.awards{padding:4rem 1.25rem}.yr b{font-size:32px}}
+</style>
+<section class="awards" id="awards">
+ <p class="eyebrow lbl rv">Recognition</p>
+ <div class="rule"></div>
+ <h2 class="rv">The BDC Award<br>of <em>Excellence</em></h2>
+ <p class="sub rv">Honouring the designers shaping Canadian design across every discipline. Each class has its own archive with winners, citations and photography.</p>
+ <div class="years" id="years"></div>
+ <button class="ghost" type="button" id="soonBtn">What's next for the awards</button>
+</section>
+
+<style>
+.quote{padding:6rem 2.5rem;text-align:center;border-bottom:1px solid var(--border)}
+.quote blockquote{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(28px,4vw,42px);line-height:1.25;color:var(--black);max-width:820px;margin:0 auto}
+.quote .rule{margin:2rem auto 1rem}
+.quote cite{font-style:normal;color:var(--muted)}
+</style>
+<section class="quote" id="about">
+ <blockquote class="rv">“It's not just about inviting us to the table. It's acknowledging the fact that we helped build the legs on which it stands.”</blockquote>
+ <div class="rule"></div>
+ <cite class="lbl">George Sully · Designer and Founder</cite>
+</section>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--border)}
+.fc{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:2rem;align-items:center;padding:3.5rem 2.5rem;transition:background .3s}
+.fc:first-child{border-right:1px solid var(--border)}
+.fc:hover{background:var(--off)}
+.cover{aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem;transition:transform .4s}
+.fc:hover .cover{transform:translateY(-6px)}
+.cover.mag{background:var(--black);color:var(--white)}
+.cover.img{padding:0;background:none;perspective:1600px}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.flip .face{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.cover .solo{width:100%;height:100%;object-fit:cover;display:block;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+.flip .back{transform:rotateX(180deg)}
+.fc:hover .flip,.fc:focus-visible .flip{transform:rotateX(180deg)}
+@media (hover:none){.flip{animation:coverflip 9s ease-in-out infinite}}
+@keyframes coverflip{0%,40%{transform:rotateX(0)}50%,90%{transform:rotateX(180deg)}100%{transform:rotateX(360deg)}}
+.cover.mag .lbl{color:var(--accent)}
+.cover.book{background:var(--ph)}
+.cover b{font-family:'EB Garamond',serif;font-weight:400;font-size:26px;line-height:1.05}
+.fc .eyebrow{margin-bottom:.6rem}
+.fc h3{font-family:'EB Garamond',serif;font-weight:400;font-size:34px;color:var(--black);line-height:1.05;margin-bottom:.9rem}
+.fc p{font-family:'EB Garamond',serif;font-size:17px;line-height:1.7;margin-bottom:1.4rem}
+.fc .go{border-bottom:1px solid var(--accent);padding-bottom:4px;color:var(--black)}
+@media(max-width:900px){.feat{grid-template-columns:1fr}.fc:first-child{border-right:0;border-bottom:1px solid var(--border)}}
+@media(max-width:520px){.fc{grid-template-columns:1fr;padding:2.5rem 1.25rem}.cover{max-width:200px}}
+</style>
+<section class="feat" id="magazine">
+ <a class="fc rv" href="https://bdcmagazine.ca">
+  <div class="cover mag img"><div class="flip"><img class="face" src="img/mag-cover.webp" alt="BDC Magazine Issue 4 cover, Black Art Bazaar Special Edition" loading="lazy" width="1200" height="1600"><img class="face back" src="img/mag-cover-2.webp" alt="BDC Magazine Issue 4 cover, Indigenous Art Issue Special Edition" loading="lazy" width="1200" height="1600"></div></div>
+  <div><p class="eyebrow lbl">Publication</p><h3>BDC Magazine</h3><p>Print and digital stories on the people behind Canadian design. Issue 4 features a Black and Indigenous Double Cover.</p><span class="go lbl">Read the magazine</span></div>
+ </a>
+ <a class="fc rv" href="https://designinginthedark.com">
+  <div class="cover book img"><img class="solo" src="img/ditd-cover.webp" alt="Designing in the Dark by George Sully, book cover" loading="lazy" width="1200" height="1600"></div>
+  <div><p class="eyebrow lbl">Now available</p><h3>Designing in the Dark</h3><p>The founder's memoir of vision, resilience and redefining Canadian design, from ECW Press.</p><span class="go lbl">Get the book</span></div>
+ </a>
+</section>
+
+<style>
+.programs{padding:5.5rem 2.5rem;text-align:center}
+.programs h2{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(32px,4vw,46px);color:var(--black);margin-bottom:3rem}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1100px;margin:0 auto;border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:left}
+.prog div{padding:2.2rem 2rem;border-right:1px solid var(--border)}
+.prog div:last-child{border-right:0}
+.prog .crule{transition:width .3s,background .3s}
+.prog div:hover .crule{width:48px;background:var(--accent)}
+.prog h3{font-family:'EB Garamond',serif;font-weight:400;font-size:24px;color:var(--black);margin-bottom:.6rem}
+.prog p{font-family:'EB Garamond',serif;font-size:16px;line-height:1.7;color:var(--char)}
+.partners{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);max-width:1100px;margin:3rem auto 0}
+.partners figure{margin:0;background:var(--white);padding:1.4rem 1rem 1.1rem;display:flex;flex-direction:column;align-items:center;gap:.7rem;transition:background .3s}
+.partners figure:hover{background:var(--off)}
+.partners img{width:100%;max-width:128px;aspect-ratio:1;height:auto;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.partners figure:hover img{transform:scale(1.06)}
+.partners figcaption{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:center}
+@media(max-width:800px){.programs{padding:4rem 1.25rem}.prog{grid-template-columns:1fr}.prog div{border-right:0;border-bottom:1px solid var(--border)}.partners{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="programs" id="programs">
+ <p class="eyebrow lbl rv">Programs and Partners</p>
+ <div class="rule"></div>
+ <h2 class="rv">Building with industry</h2>
+ <div class="prog rv">
+  <div><div class="crule"></div><h3>The Directory</h3><p>A free national listing with a full profile page for every designer and studio.</p></div>
+  <div><div class="crule"></div><h3>Partner Programs</h3><p>Collaborations with industry leaders that open doors to mentorship, resources and new opportunities for our designers.</p></div>
+  <div><div class="crule"></div><h3>Amplification</h3><p>A 365 day mission to put Black designers in front of buyers, press and partners.</p></div>
+ </div>
+ <div class="partners" id="partners"></div>
+</section>
+
+<style>
+.cta{background:var(--off);border-top:1px solid var(--border);padding:5.5rem 2.5rem;text-align:center}
+.cta h2{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(32px,4.4vw,50px);line-height:1.05;color:var(--black);margin-bottom:1rem}
+.cta h2 em{font-style:italic}
+.cta p{font-size:13px;letter-spacing:.08em;line-height:1.9;color:var(--muted);max-width:460px;margin:0 auto 2.25rem;font-weight:300}
+.steps{display:flex;justify-content:center;gap:0;max-width:760px;margin:0 auto 2.25rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.steps div{flex:1 1 200px;padding:1.2rem 1rem;display:flex;flex-direction:column;gap:6px;align-items:center}
+.steps div+div{border-left:1px solid var(--border)}
+.steps b{font:400 28px/1 'EB Garamond',serif;color:var(--black)}
+.steps span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:600px){.steps div+div{border-left:0;border-top:1px solid var(--border)}}
+.cta .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:14px 28px;font-weight:600;border:1px solid var(--black);transition:all .2s}
+.btn.solid{background:var(--black);color:var(--white)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent);color:var(--black)}
+.btn.line:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+<section class="cta" id="submit">
+ <p class="eyebrow lbl rv">Join the Directory</p>
+ <div class="rule"></div>
+ <h2 class="rv">Are you a Black designer<br><em>in Canada?</em></h2>
+ <p>Add your profile in a few minutes, or support the platform that keeps the directory free.</p>
+ <div class="steps"><div><b>1</b><span>Submit the form</span></div><div><b>2</b><span>BDC reviews and vets every submission</span></div><div><b>3</b><span>Approved profiles go live in the directory</span></div></div>
+ <div class="row"><a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLSd6X9LaKFVNoKVlBfLGygHmdy1z0YddcHW-ETxui9MpoPlnqg/viewform" target="_blank" rel="noopener">Submit your profile</a><a class="btn line" href="#donate">Donate to BDC</a></div>
+</section>
+
+<style>
+.press{padding:5.5rem 2.5rem;text-align:center;border-top:1px solid var(--border)}
+.press h2{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.05;color:var(--black);margin-bottom:.8rem}
+.press .sub{font-family:'EB Garamond',serif;font-size:18px;color:var(--muted);margin-bottom:3rem}
+.pwall{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);max-width:1240px;margin:0 auto;padding:0}
+.pwall li{background:var(--white);position:relative;aspect-ratio:220/118;display:grid;place-items:center;overflow:hidden}
+.pwall img{width:86%;height:auto;mix-blend-mode:multiply;transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1)}
+.pwall .dk{position:absolute;left:7%;top:50%;transform:translateY(-50%);opacity:0}
+.pwall li:hover img{transform:scale(1.05)}
+.pwall li:hover .dk{opacity:1;transform:translateY(-50%) scale(1.05)}
+.pwall li:hover img:not(.dk){opacity:0}
+@media(max-width:1000px){.pwall{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:700px){.press{padding:4rem 1.25rem}.pwall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){.pwall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="press" id="press">
+ <p class="eyebrow lbl rv">Press</p>
+ <div class="rule"></div>
+ <h2 class="rv">As seen in</h2>
+ <p class="sub rv">Coverage across Canada and beyond since our launch.</p>
+ <ul class="pwall rv" aria-label="Press coverage"><li><img src="img/press/p00.webp" alt="ELLE Canada" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p00h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p01.webp" alt="Essence" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p01h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p02.webp" alt="Complex" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p02h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p03.webp" alt="The Globe and Mail" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p03h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p04.webp" alt="Toronto Star" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p04h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p05.webp" alt="HuffPost" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p05h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p06.webp" alt="Black Enterprise" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p06h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p07.webp" alt="Global News" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p07h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p08.webp" alt="FASHION" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p08h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p09.webp" alt="The Kit" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p09h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p10.webp" alt="Style Canada" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p10h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p11.webp" alt="ET Canada" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p11h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p12.webp" alt="etalk" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p12h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p13.webp" alt="CTV News Calgary" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p13h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p14.webp" alt="CTV News Regina" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p14h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p15.webp" alt="La Presse" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p15h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p16.webp" alt="NOW Toronto" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p16h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p17.webp" alt="Breakfast Television" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p17h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p18.webp" alt="680 News" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p18h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p19.webp" alt="S Magazine" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p19h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p20.webp" alt="Shifter" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p20h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p21.webp" alt="Dress to Kill" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p21h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p22.webp" alt="Fashion Maniac" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p22h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p23.webp" alt="Fashion Reverie" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p23h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p24.webp" alt="Addicted" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p24h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p25.webp" alt="View the Vibe" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p25h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p26.webp" alt="Trend Hunter" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p26h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p27.webp" alt="toronto.com" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p27h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p28.webp" alt="Hustle Sold Separately" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p28h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p29.webp" alt="Mode Canada Rocks" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p29h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p30.webp" alt="News Channel 8" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p30h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li><li><img src="img/press/p31.webp" alt="Good Morning Wyoming" loading="lazy" width="220" height="118"><img class="dk" src="img/press/p31h.webp" alt="" aria-hidden="true" loading="lazy" width="220" height="118"></li></ul>
+</section>
+
+<style>
+.support{padding:6rem 2.5rem;text-align:center;background:var(--white)}
+.support h2{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(32px,4.4vw,50px);line-height:1.05;color:var(--black);margin-bottom:1rem}
+.support h2 em{font-style:italic}
+.support .intro{font-family:'EB Garamond',serif;font-size:18px;line-height:1.7;color:var(--char);max-width:640px;margin:0 auto 3rem}
+.give{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);max-width:960px;margin:0 auto;text-align:left}
+.give a{background:var(--white);padding:2.6rem 2.4rem;display:flex;flex-direction:column;gap:.9rem;transition:background .3s,color .3s}
+.give a:hover{background:var(--black)}
+.give a:hover h3,.give a:hover p{color:var(--white)}
+.give a:hover .k{color:var(--accent-soft)}
+.give .k{color:var(--muted);transition:color .3s}
+.give h3{font-family:'EB Garamond',serif;font-weight:400;font-size:32px;line-height:1.05;color:var(--black);transition:color .3s}
+.give p{font-family:'EB Garamond',serif;font-size:17px;line-height:1.65;color:var(--char);flex:1;transition:color .3s}
+.give .go2{margin-top:.6rem;align-self:flex-start;display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 28px;background:var(--black);color:var(--white);font:600 11px/1 'Josefin Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--black);transition:background .3s,color .3s,border-color .3s,box-shadow .3s,transform .3s}
+.give .go2 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--white);color:var(--black);font-size:13px;letter-spacing:0;transition:transform .35s cubic-bezier(.22,1,.36,1),background .3s,color .3s}
+.give a:hover .go2{background:var(--white);color:var(--black);border-color:var(--white);box-shadow:0 12px 28px -12px rgba(255,255,255,.35);transform:translateY(-2px)}
+.give a:hover .go2 i{background:var(--black);color:var(--white);transform:translateX(5px)}
+.support .note2{margin-top:1.5rem;font-size:11px;letter-spacing:.06em;color:var(--muted)}
+@media(max-width:700px){.support{padding:4rem 1.25rem}.give{grid-template-columns:1fr}.give a{padding:2rem 1.5rem}}
+</style>
+<section class="support" id="donate">
+ <p class="eyebrow lbl rv">Support BDC</p>
+ <div class="rule"></div>
+ <h2 class="rv">Keep the directory <em>free</em></h2>
+ <p class="intro rv">Membership, services and designer features are free to designers and always will be. Community and corporate support keeps Black Designers of Canada growing, from site upgrades and programs to the next Award of Excellence.</p>
+ <div class="give rv">
+  <a href="https://www.paypal.com/donate/?hosted_button_id=UWLSZV68WZNZW" target="_blank" rel="noopener"><span class="k lbl">Individuals</span><h3>Community donation</h3><p>Give any amount you can. Every contribution helps put more Black designers in front of buyers, press and partners.</p><span class="go2">Donate with PayPal<i aria-hidden="true">&#8594;</i></span></a>
+  <a href="https://www.paypal.com/donate/?hosted_button_id=P72TYNJBC7KH8" target="_blank" rel="noopener"><span class="k lbl">Businesses and organizations</span><h3>Corporate donation</h3><p>Invest in the future of Canadian design. Corporate gifts help fund programs, awards and platform growth.</p><span class="go2">Donate with PayPal<i aria-hidden="true">&#8594;</i></span></a>
+ </div>
+ <p class="note2">Donations are processed securely by PayPal.</p>
+</section>
+
+<style>
+.faq{padding:3.5rem 2.5rem;background:var(--off);border-top:1px solid var(--border)}
+.faq .master{border:0;background:var(--white);box-shadow:0 24px 50px -30px rgba(0,0,0,.35);transition:box-shadow .4s}
+.faq .master:hover{box-shadow:0 30px 60px -28px rgba(0,0,0,.45)}
+.faq .master>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:2rem 2.4rem;border:0;background:var(--black);position:relative;overflow:hidden}
+.faq .master>summary::-webkit-details-marker{display:none}
+.faq .master>summary::after{content:"";position:absolute;left:2.4rem;bottom:0;height:1px;width:0;background:var(--accent-soft);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.faq .master>summary:hover::after{width:calc(100% - 4.8rem)}
+.faq .mt{display:flex;flex-direction:column;gap:.45rem}
+.faq .mt .lbl{color:rgba(255,255,255,.5)}
+.faq .mt b{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.05;color:var(--white)}
+.faq .mtog{display:inline-flex;align-items:center;gap:14px;flex:none;min-height:50px;padding:0 10px 0 24px;border-radius:999px;background:var(--white);color:var(--black);font-weight:600;transition:background .3s,color .3s,transform .3s}
+.faq .mtog em{font-style:normal}.faq .mtog .c{display:none}
+.faq .master[open] .mtog .o{display:none}.faq .master[open] .mtog .c{display:inline}
+.faq .mtog i{position:relative;width:32px;height:32px;border-radius:50%;background:var(--black);transition:background .3s,transform .45s cubic-bezier(.22,1,.36,1)}
+.faq .mtog i::before,.faq .mtog i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--white);transform:translate(-50%,-50%);transition:transform .35s cubic-bezier(.22,1,.36,1),background .3s}
+.faq .mtog i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq .master[open] .mtog i{transform:rotate(180deg)}
+.faq .master[open] .mtog i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq .master>summary:hover .mtog{background:var(--accent-soft);transform:translateY(-1px)}
+.faq .mlist{padding:.4rem 2.4rem 1.2rem;border:1px solid var(--border);border-top:0}
+.faq .mlist details:first-of-type{border-top:0}
+.faq .mlist details:last-of-type{border-bottom:0}
+.faqin{max-width:860px;margin:0 auto}
+.faq .head{text-align:center;margin-bottom:3rem}
+.faq h2{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(32px,4.4vw,50px);line-height:1.05;color:var(--black)}
+.faq details{border-bottom:1px solid var(--border)}
+.faq details:first-of-type{border-top:1px solid var(--border)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.5rem 0;font-family:'EB Garamond',serif;font-size:22px;line-height:1.3;color:var(--black);transition:color .2s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--char)}
+.faq summary i{flex:none;position:relative;width:16px;height:16px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:0;top:50%;width:16px;height:1px;background:var(--black);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] summary i::after{transform:rotate(0)}
+.faq .ans{padding:0 2.5rem 1.6rem 0}
+.faq .ans p{font-family:'EB Garamond',serif;font-size:18px;line-height:1.75;color:var(--char)}
+.faq .ans a{border-bottom:1px solid var(--accent);color:var(--black)}
+@media(max-width:600px){.faq{padding:2.5rem 1.25rem}.faq .master>summary{padding:1.5rem 1.3rem}.faq .master>summary::after{left:1.3rem}.faq .master>summary:hover::after{width:calc(100% - 2.6rem)}.faq .mlist{padding:.2rem 1.3rem .6rem}.faq .mtog{padding:0 9px}.faq .mtog em{display:none!important}.faq summary{font-size:19px}.faq .ans{padding-right:0}}
+</style>
+<section class="faq" id="faq">
+ <div class="faqin">
+  <details class="master rv"><summary><span class="mt"><b>FAQ</b></span><span class="mtog lbl"><em class="o">View all</em><em class="c">Close</em><i aria-hidden="true"></i></span></summary>
+  <div class="mlist"><details><summary><span>Who's allowed to be featured in the directory?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Our mandate is to feature and give light to Black designers across the design disciplines listed on our submission form.</p></div></details><details><summary><span>How do I get featured on the BDC website?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Fill out our <a href="https://docs.google.com/forms/d/e/1FAIpQLSd6X9LaKFVNoKVlBfLGygHmdy1z0YddcHW-ETxui9MpoPlnqg/viewform" target="_blank" rel="noopener">submission form</a>. You will also find it under Submit in the menu and footer. Every submission is reviewed and vetted by the BDC team before it goes live.</p></div></details><details><summary><span>Why did you choose that photo? Can I submit my own?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Images are curated to keep the site cohesive. Lucky for you, every profile has two dedicated links that guide visitors to your website and Instagram, where they can discover the rest of your greatness.</p></div></details><details><summary><span>How long does it take to get posted once I submit?</span><i aria-hidden="true"></i></summary><div class="ans"><p>It all depends on the workload, but expect a week or two.</p></div></details><details><summary><span>Where's my brand profile? How come it was removed?</span><i aria-hidden="true"></i></summary><div class="ans"><p>We periodically comb through the site for dead links. If that's the case for you, your profile has been archived. Want to come back? We'll be happy to re-enlist you whenever you're ready.</p></div></details><details><summary><span>This is dope. Where can I donate?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Thank you. Head to the <a href="#donate">Support BDC</a> section, where you can give as an individual or as a business through PayPal.</p></div></details><details><summary><span>Are you a non-profit?</span><i aria-hidden="true"></i></summary><div class="ans"><p>Yes. We are a registered non-profit. <a href="#nonprofit" data-np>See our registration details</a>.</p></div></details></div>
+  </details>
+ </div>
+</section>
+
+<style>
+footer{background:var(--black);padding:3.5rem 2.5rem 2rem}
+.fcols{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:2rem;max-width:1240px;margin:0 auto}
+.fbrand{font-family:'EB Garamond',serif;font-size:20px;letter-spacing:.18em;text-transform:uppercase;color:var(--white);line-height:1.3}
+.fcols p{color:rgba(255,255,255,.4);margin-top:.6rem}
+.fcols h4{color:var(--accent-soft);font-weight:400;margin-bottom:1rem}
+.fcols a{display:block;font-size:13px;letter-spacing:.06em;color:rgba(255,255,255,.65);margin-bottom:.6rem;transition:color .2s}
+.fcols a:hover{color:var(--accent)}
+.legal{max-width:1240px;margin:3rem auto 0;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:rgba(255,255,255,.4)}
+.legal b{color:var(--accent-soft);font-weight:400}
+@media(max-width:800px){footer{padding:3rem 1.25rem 2rem}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<footer>
+ <div class="fcols">
+  <div><div class="fbrand">Black Designers<br>of Canada</div><p class="lbl">Excellence. Concentrated.</p></div>
+  <div><h4 class="lbl">Explore</h4><a href="#directory">Directory</a><a href="#awards">Awards</a><a href="#magazine">Magazine</a><a href="#programs">Programs</a></div>
+  <div><h4 class="lbl">Contribute</h4><a href="#donate">Donate</a><a href="#programs">Partners and sponsors</a><a href="#nonprofit" id="npLink">Non-profit</a></div>
+  <div><h4 class="lbl">Connect</h4><a href="https://docs.google.com/forms/d/e/1FAIpQLSd6X9LaKFVNoKVlBfLGygHmdy1z0YddcHW-ETxui9MpoPlnqg/viewform" target="_blank" rel="noopener">Submit a designer</a><a href="#press">Press</a><a href="#faq">FAQ</a><a href="https://www.instagram.com/blackdesignersofcanada/" target="_blank" rel="noopener">Instagram</a></div>
+ </div>
+ <div class="legal lbl"><span>© 2026 Black Designers of Canada</span><span>Part of the BDC / BDA family · <b>Black Designers of America</b></span></div>
+</footer>
+
+<style>
+.backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;padding:2rem}
+.backdrop.open{display:flex}
+.modal{background:var(--white);border:1px solid var(--border);width:100%;max-width:700px;max-height:90vh;overflow-y:auto;position:relative}
+.mclose{position:absolute;top:1.1rem;right:1.1rem;background:var(--off);border:1px solid var(--border);color:var(--muted);width:44px;height:44px;cursor:pointer;font-size:18px;z-index:2}
+.mclose:hover{background:var(--light);color:var(--char)}
+.mhero{position:relative;overflow:hidden;height:340px;background:var(--ph);display:flex;align-items:center;justify-content:center;font-family:'EB Garamond',serif;font-size:84px;color:rgba(0,0,0,.08)}
+.mbody{padding:2.5rem}
+.mbody .eyebrow{margin-bottom:.5rem;letter-spacing:.25em}
+.mrule{width:32px;height:2px;background:var(--accent);margin-bottom:.75rem}
+.mname{font-family:'EB Garamond',serif;font-size:42px;font-weight:400;color:var(--black);line-height:1.05;margin-bottom:.4rem}
+.mloc{font-size:12px;letter-spacing:.14em;color:var(--muted);margin-bottom:1.25rem}
+.mbadge{display:inline-block;background:var(--accent);color:var(--black);font-size:9px;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;font-weight:600;margin-bottom:1.5rem}
+.mdiv{height:1px;background:var(--border);margin-bottom:2rem}
+.mbio p{margin-bottom:1rem}
+.mbio{font-family:'EB Garamond',serif;font-size:17px;line-height:1.9;margin-bottom:2.5rem}
+.mlinks{display:flex;gap:10px;flex-wrap:wrap}
+.mlink{font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:13px 24px;border:1px solid var(--border);color:var(--char);transition:all .18s}
+.mlink:hover{border-color:var(--black);color:var(--black)}
+.mlink.primary{background:var(--black);border-color:var(--black);color:var(--white)}
+.mlink.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--black)}
+@media(max-width:600px){.backdrop{padding:1rem}.mhero{height:200px}.mbody{padding:1.75rem}.mname{font-size:32px}}
+</style>
+<div class="backdrop" id="backdrop">
+ <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <button class="mclose" id="mClose" aria-label="Close">×</button>
+  <div class="mhero" id="mHero"></div>
+  <div class="mbody">
+   <p class="eyebrow lbl" id="mCat"></p>
+   <div class="mrule"></div>
+   <h2 class="mname" id="mName"></h2>
+   <p class="mloc" id="mLoc"></p>
+      <div id="mBadge"></div>
+   <div class="mdiv"></div>
+   <div class="mbio" id="mBio"></div>
+   <div class="mlinks"><a class="mlink primary" href="#" id="mWeb">Visit Website</a><a class="mlink" href="#" id="mIg">Instagram</a></div>
+  </div>
+ </div>
+</div>
+
+<style>
+.np{display:none;position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:1.5rem}
+.np.open{display:flex}
+.npbox{background:var(--white);max-width:560px;width:100%;padding:3rem 2.6rem 2.4rem;position:relative;text-align:left}
+.npbox .eyebrow{margin-bottom:.6rem}
+.npbox .rule{margin:0 0 1.4rem}
+.npbox h2{font-family:'EB Garamond',serif;font-weight:400;font-size:34px;line-height:1.05;color:var(--black);margin-bottom:1.2rem}
+.npbox p{font-family:'EB Garamond',serif;font-size:17px;line-height:1.75;color:var(--char)}
+.npreg{margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid var(--border);display:grid;gap:.5rem}
+.npreg div{display:flex;justify-content:space-between;gap:1rem;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.npreg b{font-weight:600;color:var(--black);letter-spacing:.08em}
+.npx{position:absolute;top:1rem;right:1rem;width:44px;height:44px;border:1px solid var(--border);background:var(--off);cursor:pointer;font-size:18px;color:var(--char)}
+@media(max-width:600px){.npbox{padding:2.4rem 1.5rem 1.8rem}.npreg div{flex-direction:column;gap:2px}}
+</style>
+<div class="np" id="np" role="dialog" aria-modal="true" aria-labelledby="npTitle">
+ <div class="npbox">
+  <button class="npx" id="npX" aria-label="Close">×</button>
+  <p class="eyebrow lbl">Non-profit</p>
+  <div class="rule"></div>
+  <h2 id="npTitle">A registered non-profit</h2>
+  <p>Black Designers of Canada is proud to operate as a registered non-profit organization, celebrating its designers while offering business owners, retailers, buyers, stylists and others an all-inclusive, ongoing resource of Black talent, supported and championed by our fellow Canadians.</p>
+  <div class="npreg">
+   <div><span>Organization</span><b>Black Designers of Canada</b></div>
+   <div><span>Business number</span><b>727052870RC0001</b></div>
+   <div><span>Corporation number</span><b>1215507-9</b></div>
+  </div>
+ </div>
+</div>
+
+<div class="np" id="soon" role="dialog" aria-modal="true" aria-labelledby="soonTitle">
+ <div class="npbox">
+  <button class="npx" id="soonX" aria-label="Close">×</button>
+  <p class="eyebrow lbl">The BDC Award of Excellence</p>
+  <div class="rule"></div>
+  <h2 id="soonTitle">Great things are coming</h2>
+  <p>We have great things being planned for the next chapter of the BDC Award of Excellence, and we're looking forward to sharing them with you soon.</p>
+  <p style="margin-top:1.4rem"><a href="https://www.instagram.com/blackdesignersofcanada/" target="_blank" rel="noopener" style="border-bottom:1px solid var(--accent);color:var(--black)">Follow along on Instagram</a></p>
+ </div>
+</div>
+
+<style>
+.awbox{max-width:880px;max-height:88vh;overflow-y:auto}
+.awbox blockquote{font-family:'EB Garamond',serif;font-style:italic;font-size:19px;line-height:1.5;color:var(--black);margin:1.4rem 0 .4rem;padding-left:1rem;border-left:1px solid var(--accent)}
+.awbox cite{display:block;font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);padding-left:1rem;margin-bottom:2rem}
+.awhead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1rem 0 .8rem;border-top:1px solid var(--border);margin-bottom:.4rem}
+.awhead span{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.awlist{list-style:none;padding:0;columns:3 200px;column-gap:2rem}
+.awlist li{break-inside:avoid;padding:.45rem 0;border-bottom:1px solid var(--light);font-family:'EB Garamond',serif;font-size:17px;color:var(--char)}
+.awlist button{all:unset;cursor:pointer;color:var(--black);background:linear-gradient(var(--accent),var(--accent)) left bottom/0 1px no-repeat;transition:background-size .35s}
+.awlist button:hover,.awlist button:focus-visible{background-size:100% 1px}
+.awkey{margin-top:1.4rem;font-size:11px;letter-spacing:.06em;color:var(--muted)}
+</style>
+<div class="np" id="aw" role="dialog" aria-modal="true" aria-labelledby="awTitle">
+ <div class="npbox awbox">
+  <button class="npx" id="awX" aria-label="Close">×</button>
+  <p class="eyebrow lbl">The BDC Award of Excellence</p>
+  <div class="rule"></div>
+  <h2 id="awTitle"></h2>
+  <p id="awIntro"></p>
+  <blockquote>“Why wait to be awarded for excellence when we’ve been staring it in the face the whole time?”</blockquote>
+  <cite>George Sully, Founder</cite>
+  <div class="awhead"><span>Recipients</span></div>
+  <ul class="awlist" id="awList"></ul>
+  <p class="awkey">Underlined names open their directory profile.</p>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const ini=n=>n.replace(/[^a-zA-Z\s]/g,"").trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||n.slice(0,2);
+const M=window.Motion,still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const ease=[.22,1,.36,1],PAGE=24;
+let D=[],CATS=[],f="All",q="",shown=PAGE;
+const img=(src,alt)=>src?`<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.remove()">`:"";
+const catTxt=d=>d.cats.join(" · ")||"Designer";
+
+$("years").innerHTML=["2023","2022","2021"].map(y=>`<button class="yr" type="button" data-y="${y}"><b>${y}</b><span class="lbl">View the class of ${y}</span></button>`).join("");
+$("partners").innerHTML=[["DHL","dhl"],["Fashion Art Toronto","fashion-art-toronto"],["Holt Renfrew","holt-renfrew"],["West Elm","west-elm"],["Sezzle","sezzle"],["Shifter","shifter"]].map(([n,f])=>`<figure><img src="img/partners/${f}.svg" alt="${n} logo" loading="lazy"><figcaption>${n}</figcaption></figure>`).join("");
+
+function filtered(){
+ const k=q.toLowerCase();
+ return D.filter(d=>(f==="All"||d.cats.includes(f))&&(!k||(d.name+" "+d.cats.join(" ")+" "+(d.city||"")+" "+d.bio).toLowerCase().includes(k)));
+}
+function render(reset=true){
+ if(reset)shown=PAGE;
+ const list=filtered(),vis=list.slice(0,shown),start=reset?0:Math.max(0,shown-PAGE);
+ $("grid").innerHTML=vis.map(d=>`<button class="card" type="button" data-id="${esc(d.id)}"><div class="ph">${esc(ini(d.name))}${img(d.thumb,d.name)}</div><span class="rule2"></span><h3>${esc(d.name)}</h3><p>${esc(catTxt(d))}</p></button>`).join("");
+ $("none").hidden=list.length>0;
+ $("more").hidden=shown>=list.length;
+ $("showing").textContent="";
+ document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===f));
+ if(M&&!still&&vis.length){const cards=[...document.querySelectorAll(".card")].slice(start);M.animate(cards,{opacity:[0,1],y:[18,0]},{delay:M.stagger(.03),duration:.45,easing:ease})}
+}
+
+let last=null;
+function openM(id){
+ const d=D.find(x=>x.id===id);if(!d)return;
+ last=document.activeElement;
+ $("mHero").innerHTML=esc(ini(d.name))+img(d.photo,d.name);
+ $("mCat").textContent=catTxt(d);$("mName").textContent=d.name;$("mLoc").textContent=d.city||"";$("mLoc").hidden=!d.city;{const ys=[...new Set([...(d.awards||[]),...((typeof AWBY!=="undefined"&&AWBY[d.id])||[])])].sort();$("mBadge").innerHTML=ys.length?`<span class="mbadge">BDC Award of Excellence ${ys.join(", ")}</span>`:"";}
+ $("mBio").innerHTML=(d.bio||"Bio coming soon.").split(/\n\n+/).map(p=>`<p>${esc(p)}</p>`).join("");
+ const w=$("mWeb"),g=$("mIg");
+ w.hidden=!d.web;w.href=d.web||"#";g.hidden=!d.ig;g.href=d.ig||"#";
+ w.target=g.target="_blank";w.rel=g.rel="noopener";
+ $("backdrop").classList.add("open");$("mClose").focus();$("modal").scrollTop=0;
+ if(M&&!still){M.animate("#backdrop",{opacity:[0,1]},{duration:.25});M.animate("#modal",{opacity:[0,1],y:[18,0],scale:[.98,1]},{duration:.4,easing:ease})}
+}
+function closeM(){$("backdrop").classList.remove("open");last&&last.focus()}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function feature(){
+ const pool=D.filter(d=>d.thumb);
+ let prev=[];try{prev=JSON.parse(localStorage.getItem("bdcFeatured")||"[]")}catch(e){}
+ const pick=[...shuffle(pool.filter(d=>!prev.includes(d.id))),...shuffle(pool.filter(d=>prev.includes(d.id)))].slice(0,6);
+ try{localStorage.setItem("bdcFeatured",JSON.stringify(pick.map(d=>d.id)))}catch(e){}
+ const tones=shuffle(["","","","","g","k"]);
+ $("mosaic").innerHTML=`<div class="feat-lbl lbl"><span>Featured designers</span><button type="button" id="shuffle" class="lbl">Shuffle</button></div>`+
+  pick.map((d,i)=>`<button class="tile ${tones[i]}" type="button" data-id="${esc(d.id)}" aria-label="${esc(d.name)}"><i>${esc(ini(d.name))}</i>${img(d.thumb,d.name)}<small><b>${esc(d.name)}</b><span>${esc(d.cats[0]||"Designer")}</span></small></button>`).join("");
+ if(M&&!still)M.animate("#mosaic .tile",{opacity:[0,1],y:[26,0]},{delay:M.stagger(.08,{start:.15}),duration:.75,easing:ease});
+}
+
+$("filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){f=b.dataset.c;render()}});
+$("q").addEventListener("input",e=>{q=e.target.value;render()});
+$("more").addEventListener("click",()=>{shown+=PAGE;render(false)});
+$("heroSearch").addEventListener("submit",e=>{e.preventDefault();q=$("heroQ").value;$("q").value=q;render();$("directory").scrollIntoView({behavior:still?"auto":"smooth"})});
+$("burger").addEventListener("click",()=>{const o=$("drawer").classList.toggle("open");$("burger").setAttribute("aria-expanded",o)});
+$("drawer").addEventListener("click",()=>$("drawer").classList.remove("open"));
+$("grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openM(c.dataset.id)});
+$("mosaic").addEventListener("click",e=>{if(e.target.closest("#shuffle"))return feature();const t=e.target.closest(".tile");if(t)openM(t.dataset.id)});
+$("mClose").addEventListener("click",closeM);
+$("backdrop").addEventListener("click",e=>{if(e.target.id==="backdrop")closeM()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("backdrop").classList.contains("open"))closeM()});
+
+{const n=$("mainnav"),dr=$("drawer");const f=()=>{const d=scrollY>40;n.classList.toggle("dark",d);dr.classList.toggle("dark",d)};addEventListener("scroll",f,{passive:true});f();}
+{const np=$("np");let back=null;const open=e=>{e&&e.preventDefault();back=document.activeElement;np.classList.add("open");$("npX").focus();if(M&&!still)M.animate(".npbox",{opacity:[0,1],y:[16,0]},{duration:.4,easing:ease})};const close=()=>{np.classList.remove("open");back&&back.focus()};$("npLink").addEventListener("click",open);document.addEventListener("click",e=>{const a=e.target.closest("[data-np]");if(a)open(e)});$("npX").addEventListener("click",close);np.addEventListener("click",e=>{if(e.target===np)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&np.classList.contains("open"))close()});}
+{const d=$("soon");let back=null;const close=()=>{d.classList.remove("open");back&&back.focus()};$("soonBtn").addEventListener("click",()=>{back=document.activeElement;d.classList.add("open");$("soonX").focus();if(M&&!still)M.animate("#soon .npbox",{opacity:[0,1],y:[16,0]},{duration:.4,easing:ease})});$("soonX").addEventListener("click",close);d.addEventListener("click",e=>{if(e.target===d)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.classList.contains("open"))close()});}
+const AW={"2023": [["Barber Shoppe Clothing Co.", null], ["Demarquez-Vous", "demarquez-vous"], ["Qweenfecy Clothing", "qweenfecy-clothing"], ["Sabre Jewelry", "sabre-jewelry"], ["Symbols of Authority", "symbols-of-authority"], ["Thee3Inception Collection", null], ["Trev Clothing", "trev-clothing"]], "2022": [["Annafora", "annafora"], ["Boathaus Studio", "mike-boathaus"], ["Brainmetal Design", "brainmetal-design"], ["Castlefield Design Studio", "castlefield-design-studio"], ["gdwn", null], ["huda osman", null], ["Imajen Design and Decor", null], ["Kisina Déco", "kisina-deco"], ["LIWI68 (Live It Wear It)", "liwi68"], ["Luxe Collection Bridal", null], ["Niango", null], ["NUAMA Collectif", "nuama-collectif"], ["Oldowan Co.", null], ["Pasquiat", null], ["Rest Simple", "rest-simple"], ["Revive Swimwear", "revive-swimwear"], ["Signed by Dahliah Inc.", "signed-by-dahliah"], ["Society Seven", "society-seven"], ["Spread Love", "spread-love"], ["Trésolz", "tresolz"], ["Vonhguard", null], ["Yemi", "yemi"]], "2021": [["100 Miles", "100-miles"], ["83 Studio", null], ["A Room Full Of Colours", "a-room-full-of-colours"], ["Adidem Asterisks", "adidem-asterisks"], ["Adora Watson", null], ["Alicia Ruach", "alicia-ruach-design"], ["Aller Retour", null], ["Amplify Collective", "amplify-collective"], ["Andrea Iyamah", "andrea-iyamah"], ["Anna Binta Diallo", "anna-binta-diallo"], ["ANY 7", "any-7"], ["Art by Melou", null], ["Atelier New Regime", null], ["Baby Stush", null], ["Bain", "bain"], ["Barracks", null], ["Batiqua", "batiqua"], ["Bd Interior Designs", "bd-interior-designs"], ["Black Rooster Décor", null], ["Bohten", "bohten"], ["BoiHer", null], ["Born Rebellion", "born-rebellion"], ["Bouq Paper Flowers", "bouq-paper-flowers"], ["Brimz", "brimz"], ["Broke and Living", null], ["Brother Vellies", "brother-vellies"], ["Bustle Clothing", "bustle-clothing"], ["byblaqdoor", "byblaqdoor"], ["By Sean Brown", "by-sean-brown"], ["Goodee", "goodie-byron-and-dexter-peart"], ["C|E Clothier", "c-e-clothier"], ["Caffery Van Horne", "caffery-van-horne"], ["Cheliel", "cheliel"], ["Cherith B Design", null], ["Cherry Gardens", "cherry-gardens"], ["Chokitem Jewelry", null], ["Christianes Bridal", "christianes-bridal"], ["Cliff Smith", "cliff-smith"], ["Comeback Season", "comeback-season"], ["Daej Designs", "daej-designs"], ["Denise David Collection", "denise-david-collection"], ["Diana Tracy", "diana-tracy"], ["Diseiye", "diseiye"], ["Dr. Liza", "dr-liza"], ["Eaden Myles", "eaden-myles"], ["Ellis Esq", "ellis-esq"], ["Enarmoured", "enarmoured"], ["Esperanza Fashion", "esperanza-fashion"], ["Fari Hara", "fari-hara"], ["Fly Crown", null], ["Fly north Toronto", null], ["Francis Bell Studio", null], ["Freshmen", null], ["Fresh Rejects", "fresh-rejects"], ["Gazelles", "gazelles"], ["Get Fresh Company", null], ["Gillian Clarke Interiors", "gillian-clarke-interiors"], ["Gregory Allen", null], ["Greta Constantine", "greta-constantine"], ["Hampton Rowe Design", "hampton-rowe-design"], ["Hello Couture", "hello-couture"], ["Hoax Couture", "hoax-couture"], ["HOH Kid", null], ["House of Hayla", null], ["HYFA", null], ["I’m Baby Minou", "im-baby-minou"], ["Iman Stewart Inc.", "iman-stewart-inc"], ["Inner Spaces", "inner-spaces-interior-design"], ["Israella Kobla", "israella-kobla"], ["James Loppie", "james-loppie"], ["Jayne Nicole", null], ["JM Trends", null], ["Jonathan Brods", "jonathan-brods"], ["Kania", null], ["Kareen Singh", null], ["Kate & Frances", "kate-frances"], ["Kejeo Designs", "kejeo-designs"], ["Kids Swag", "kids-swag"], ["King James Fashion", null], ["Kingdom Beads", null], ["KRWND", "krwnd"], ["Kwesiya", "kwesiya"], ["Kyle Gervacy", "kyle-gervacy"], ["KYSO", null], ["L’Uomo Strano", "luomo-strano"], ["Legin Knits", "legin-knits"], ["Life Liveth", "life-liveth"], ["Lost In", null], ["Love & Light Jewels", "love-light-jewels"], ["Love and Nudes", "love-and-nudes"], ["M.V. Fraser & Associates", "m-v-fraser-associates"], ["Made in Sauga", "made-in-sauga"], ["Mas Montreal", "mas-montreal"], ["May 9", null], ["MD Bespoke", "md-bespoke"], ["Meesh", "meesh"], ["Mer Des Dieux", "mer-des-dieux"], ["Micheal Lambie Interiors", "micheal-lambie-interiors"], ["Michnat Fashion", "michnat-fashion"], ["Mikaela Duberry", "mikaela-duberry"], ["Mike Paul Styles", "mike-paul-styles"], ["Monoxide", "monoxide"], ["Mr. Kaizen", "mr-kaizen"], ["Mwihaki Turay Designs", null], ["My Coat is Blue", null], ["N’Asse Creations", null], ["Nike Onile", null], ["Noir X Apparel", "noir-x-apparel"], ["Not Magic Studio", null], ["Nykwale", null], ["Öfuurë", "ofuure"], ["Ola Finesse", "ola-finesse"], ["OLIOeco", "olioeco"], ["Omi Woods", "omi-woods"], ["Petits Genoux", "petits-genoux"], ["Povrich", null], ["Precious Threads", "precious-threads"], ["Pretty Denim", null], ["Prime-One Design", null], ["Rahyma", "rahyma"], ["Re Ona", "re-ona"], ["Rhowan James", "rhowan-james"], ["Saint Lyon", "saint-lyon"], ["Sama Rakk", "sama-rakk"], ["Scy By Julius", null], ["Scyla Boyer", "scyla-boyer"], ["Selfish Swimwear", "selfish-swimwear"], ["Shernett Swaby", "shernett-swaby"], ["Sidney Molepo", "sidney-molepo"], ["Sirani’s Fashion", "siranis-fashion"], ["Spencer Badu", "spencer-badu"], ["Sully & Son Co.", "sully-son-co"], ["The Book of Exodus", "the-book-of-exodus"], ["The Hustle Never Dies", "the-hustle-never-dies"], ["The Vie Lab", "the-vie-lab"], ["Tignon Headwraps", null], ["Toni Marlow", "toni-marlow"], ["Top Home Stylist", null], ["Tradishin", null], ["Tribal Mud Design Management", "tribal-mud-design-management"], ["Vanity Couture", "vanity-couture"], ["We gon Tawk", null], ["Wil Studio", null], ["Wild Moon Jewelry", "wild-moon-jewelry"], ["Winifred Taylor", "winifred-taylor"], ["Zesty Lifestyle", "zesty-lifestyle"], ["ZIN Motorwear", "zin-motorwear"], ["Zoba Martin", "zoba-martin"]]};
+const AWI={"2021":"The inaugural Black Designers of Canada Award of Excellence, celebrating designers whose outstanding contributions have enriched the Canadian design landscape and inspired countless aspiring designers.","2022":"The second annual Black Designers of Canada Award of Excellence, honouring another class of designers shaping Canadian design.","2023":"The third annual Black Designers of Canada Award of Excellence, recognizing designers whose work continues to raise the bar."};
+const AWBY={};Object.entries(AW).forEach(([y,l])=>l.forEach(([n,id])=>{if(id)(AWBY[id]=AWBY[id]||[]).push(y)}));
+{const d=$("aw");let back=null;const close=()=>{d.classList.remove("open");back&&back.focus()};
+const open=y=>{back=document.activeElement;$("awTitle").textContent="Class of "+y;$("awIntro").textContent=AWI[y];
+$("awList").innerHTML=AW[y].map(([n,id])=>id?`<li><button type="button" data-id="${esc(id)}">${esc(n)}</button></li>`:`<li>${esc(n)}</li>`).join("");
+d.classList.add("open");d.querySelector(".awbox").scrollTop=0;$("awX").focus();if(M&&!still)M.animate("#aw .awbox",{opacity:[0,1],y:[16,0]},{duration:.4,easing:ease})};
+$("years").addEventListener("click",e=>{const b=e.target.closest(".yr");if(b)open(b.dataset.y)});
+$("awList").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b){d.classList.remove("open");openM(b.dataset.id)}});
+$("awX").addEventListener("click",close);d.addEventListener("click",e=>{if(e.target===d)close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.classList.contains("open"))close()});}
+fetch("designers.json").then(r=>r.json()).then(data=>{
+ D=shuffle(data);
+ CATS=[...new Set(D.flatMap(d=>d.cats))].sort();
+ $("filters").innerHTML=["All",...CATS].map(c=>`<button class="chip" type="button" aria-pressed="${c===f}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+ $("loadnote").textContent="Designers and studios, freshly shuffled every visit";
+ feature();render();
+}).catch(()=>{$("loadnote").textContent="The directory could not load. Refresh to try again."});
+
+if(M&&!still){
+ document.querySelectorAll(".rule").forEach(r=>M.inView(r,()=>{M.animate(r,{width:["0px","40px"]},{duration:.8,easing:ease})}));
+ document.querySelectorAll(".mlist details").forEach(d=>d.addEventListener("toggle",()=>{if(d.open)M.animate(d.querySelector(".ans"),{opacity:[0,1],y:[-6,0]},{duration:.35,easing:ease})}));
+ {const ms=document.querySelector(".master");ms&&ms.addEventListener("toggle",()=>{if(ms.open)M.animate(".mlist",{opacity:[0,1],y:[-8,0]},{duration:.4,easing:ease})})}
+ document.querySelectorAll(".rv").forEach(el=>{el.style.opacity=0;M.inView(el,()=>{M.animate(el,{opacity:[0,1],y:[20,0]},{duration:.75,easing:ease})},{amount:.2})});
+ M.animate(".stat",{opacity:[0,1],y:[12,0]},{delay:M.stagger(.1,{start:.4}),duration:.6,easing:ease});
+}
+}
+</script>
+</body>
+</html>
