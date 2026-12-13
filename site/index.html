@@ -50,6 +50,11 @@ a{color:inherit;text-decoration:none}
  .logo-center{position:static;transform:none}.logo{font-size:15px;letter-spacing:.16em;white-space:normal}
  .nav{padding:1rem 1.25rem;gap:12px}.nav-cta{padding:11px 14px}
  .drawer.open{display:flex;flex-direction:column;gap:18px;padding:1.5rem;border-bottom:1px solid var(--border);background:var(--white);position:sticky;top:77px;z-index:99}
+ .nav-side{flex-shrink:0}.logo-center{flex:1;min-width:0}.nav-cta{white-space:nowrap}
+}
+@media(max-width:600px){
+ .nav{padding:.9rem 1rem;gap:10px}.logo{font-size:13px;letter-spacing:.12em}.logo-sub{font-size:7px;letter-spacing:.22em}
+ .nav-cta{padding:10px 12px;letter-spacing:.14em}.burger{width:40px;height:40px}
 }
 </style>
 <nav class="nav" id="mainnav" aria-label="Main">
